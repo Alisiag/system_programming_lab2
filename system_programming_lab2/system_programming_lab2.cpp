@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <random>
 using namespace std;
 
 
@@ -59,9 +60,15 @@ void mergeSort(vector<int>& arr, int left, int right) {
 
 int main() {
 
-    vector<int> arr = { 38, 27, 43, 10 };
-    int n = arr.size();
+    vector<int> arr;
+    const int n = 1000000;
+    arr.reserve(n);
 
+    mt19937 rng(42); 
+    for (int i = 0; i < n; ++i) {
+        arr.push_back(rng());
+    }
+  
     mergeSort(arr, 0, n - 1);
     for (int i = 0; i < arr.size(); i++)
         cout << arr[i] << " ";
